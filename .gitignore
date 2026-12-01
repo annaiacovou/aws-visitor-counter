@@ -1,0 +1,22 @@
+# AWS credentials and config: never commit these
+.aws/
+credentials
+*.pem
+*.key
+.env
+.env.*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Deployment packages
+*.zip
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

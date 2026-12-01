@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visitor Counter</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #f4f6f8;
+      color: #1f2933;
+    }
+    .count {
+      font-size: 4rem;
+      font-weight: bold;
+      margin: 0.5rem 0;
+    }
+    .note {
+      color: #616e7c;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Hello from AWS!</h1>
+  <p>This page has been visited</p>
+  <p class="count" id="count">…</p>
+  <p>times.</p>
+  <p class="note">Counted by AWS Lambda and stored in DynamoDB.</p>
+
+  <script>
+    // Paste your Lambda function URL here (Step 4 in the README).
+    const API_URL = "PASTE_YOUR_FUNCTION_URL_HERE";
+
+    fetch(API_URL)
+      .then((response) => response.json())
+      .then((data) => {
+        document.getElementById("count").textContent = data.visits;
+      })
+      .catch(() => {
+        document.getElementById("count").textContent = "?";
+      });
+  </script>
+</body>
+</html>
