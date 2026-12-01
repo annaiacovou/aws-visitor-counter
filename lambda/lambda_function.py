@@ -14,6 +14,11 @@ table = dynamodb.Table(TABLE_NAME)
 
 
 def lambda_handler(event, context):
+    # Browsers also request extra paths like /favicon.ico (the tab icon).
+    # Only count requests to the main address so each visit counts once.
+    if event.get("rawPath", "/") != "/":
+        return {"statusCode": 404, "body": "Not found"}
+
     # ADD creates the item and the attribute if they don't exist yet,
     # and increments safely even if two visitors arrive at the same moment.
     response = table.update_item(
